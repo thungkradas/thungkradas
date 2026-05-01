@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THUNGKRADAS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans Thai', sans-serif; background: #EEF3F0; color: #2C3E35; font-size: 13px; }
+
+    :root {
+      --cream: #F5EDD8;
+      --blue-dark: #2C4A6E;
+      --blue-mid: #4A7BA8;
+      --blue-light: #C8DCF0;
+      --yellow: #F5D98A;
+      --yellow-light: #FBF0C0;
+      --green-bg: #EEF3F0;
+      --green-muted: #B8CEC0;
+      --sand: #E0D4BC;
+      --text-dark: #2C3E35;
+      --text-mid: #5A7060;
+      --text-light: #8AA090;
+      --white: #FDFAF5;
+      --r: 16px;
+    }
+
+    .window {
+      background: var(--white);
+      border-radius: 20px;
+      border: 2px solid var(--sand);
+      margin: 16px auto;
+      max-width: 900px;
+      overflow: hidden;
+      min-height: 90vh;
+      box-shadow: 0 4px 24px rgba(44,74,110,0.08);
+    }
+
+    .titlebar {
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .titlebar-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+
+    .toolbar {
+      background: var(--sand);
+      padding: 5px 14px;
+      font-size: 11px;
+      color: var(--text-mid);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #c8bca8;
+    }
+    .path-bar {
+      background: var(--white);
+      border-bottom: 1px solid #e4ddd0;
+      padding: 4px 14px;
+      font-size: 10px;
+      color: var(--text-light);
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: var(--cream);
+      border-bottom: 2px solid var(--sand);
+      padding: 6px 10px 0;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 14px 14px 0 0;
+      font-size: 11px;
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: var(--sand);
+      color: var(--text-mid);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-tab.active { background: var(--blue-dark); color: #fff; }
+    .nav-tab:hover:not(.active) { background: var(--green-muted); color: var(--text-dark); }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 165px 1fr 185px;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .main-layout { grid-template-columns: 1fr; }
+      .window { margin: 0; border-radius: 0; }
+    }
+
+    .col-box {
+      background: var(--white);
+      border-radius: var(--r);
+      border: 1.5px solid var(--sand);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .box-title {
+      background: var(--blue-light);
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      border-bottom: 1px solid #b8cce0;
+    }
+    .box-body { padding: 10px 12px; }
+
+    .profile-art {
+      background: var(--cream);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      border-bottom: 1.5px solid var(--sand);
+    }
+
+    .sec-label {
+      background: var(--yellow);
+      color: #7A5800;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    .about-row { font-size: 11px; padding: 2px 0; color: var(--text-dark); line-height: 1.6; }
+    .about-sec { margin-bottom: 10px; }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--blue-mid);
+      text-decoration: none;
+      padding: 2px 0;
+    }
+    .link-item:hover { color: var(--blue-dark); text-decoration: underline; }
+
+    .handle-box {
+      background: var(--blue-dark);
+      border-radius: var(--r);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .handle-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      font-family: 'Noto Serif Thai', serif;
+      letter-spacing: 0.3px;
+    }
+    .handle-sub { font-size: 10px; color: var(--blue-light); margin-top: 3px; }
+
+    .bio-card {
+      background: var(--cream);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--sand);
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+    .highlight { background: var(--yellow); padding: 1px 5px; border-radius: 6px; }
+
+    .notice-card {
+      background: var(--yellow-light);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--yellow);
+      font-size: 11px;
+      line-height: 1.7;
+      color: #7A5800;
+    }
+    .info-card {
+      background: var(--blue-light);
+      border-radius: var(--r);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid #a8c4e0;
+      font-size: 11px;
+      line-height: 1.7;
+      color: var(--blue-dark);
+    }
+    .warn-card {
+      background: #FDE8E8;
+      border-radius: var(--r);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1.5px solid #F0B8B8;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #8B2020;
+    }
+
+    .price-card {
+      background: var(--white);
+      border-radius: var(--r);
+      border: 1.5px solid var(--sand);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 12px;
+      font-size: 11px;
+      border-bottom: 0.5px solid #ece4d4;
+      align-items: center;
+    }
+    .price-row:last-child { border-bottom: none; }
+    .price-val { font-weight: 600; color: var(--blue-dark); font-family: 'Noto Serif Thai', serif; }
+
+    .step-list { font-size: 11px; line-height: 1.9; color: var(--text-dark); }
+    .step-list li { list-style: none; display: flex; gap: 6px; margin-bottom: 3px; }
+    .step-num {
+      background: var(--blue-dark);
+      color: #fff;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* gallery */
+    .gallery-tabs { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+    .g-tab {
+      padding: 4px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--sand);
+      background: var(--white);
+      font-size: 10px;
+      cursor: pointer;
+      color: var(--text-mid);
+      font-family: 'Noto Sans Thai', sans-serif;
+      transition: all 0.2s;
+    }
+    .g-tab.active { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
+    .g-tab:hover:not(.active) { background: var(--cream); }
+
+    .img-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0; }
+    .img-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0; }
+    .img-slot {
+      border-radius: 12px;
+      border: 1.5px dashed var(--green-muted);
+      background: var(--green-bg);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 9px;
+      color: var(--text-light);
+      gap: 2px;
+      transition: background 0.2s;
+      overflow: hidden;
+      position: relative;
+    }
+    .img-slot:hover { background: var(--yellow-light); border-color: var(--blue-mid); }
+    .img-slot img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+    .img-slot-ico { font-size: 16px; }
+
+    .sample-section { display: none; }
+    .sample-section.active { display: block; }
+
+    .sample-card {
+      background: var(--white);
+      border-radius: var(--r);
+      border: 1.5px solid var(--sand);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .sample-card-head {
+      background: var(--cream);
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--blue-dark);
+      border-bottom: 1px solid var(--sand);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sample-card-body { padding: 8px 12px; }
+    .sample-card-body p { font-size: 11px; color: var(--text-mid); line-height: 1.6; margin-bottom: 5px; }
+    .sample-link { font-size: 10px; color: var(--blue-mid); text-decoration: none; }
+    .sample-link:hover { text-decoration: underline; }
+    .sample-badge {
+      font-size: 9px;
+      background: var(--yellow);
+      color: #7A5800;
+      padding: 1px 7px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+
+    /* check Q */
+    .filter-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .f-btn {
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--sand);
+      background: var(--white);
+      font-size: 10px;
+      cursor: pointer;
+      color: var(--text-mid);
+      font-family: 'Noto Sans Thai', sans-serif;
+      transition: all 0.2s;
+    }
+    .f-btn.active { background: var(--blue-dark); color: #fff; border-color: var(--blue-dark); }
+    .f-btn:hover:not(.active) { background: var(--cream); }
+
+    .q-table-wrap { overflow-x: auto; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .q-table th {
+      background: var(--blue-dark);
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 500;
+    }
+    .q-table td { padding: 8px 10px; border-bottom: 0.5px solid #e8e0d0; vertical-align: middle; }
+    .q-table tr:hover td { background: var(--cream); }
+
+    .s-wait { background: var(--yellow); color: #7A5800; padding: 2px 8px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
+    .s-wip { background: #C0E8D0; color: #1A5830; padding: 2px 8px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
+    .s-done { background: var(--blue-light); color: var(--blue-dark); padding: 2px 8px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
+    .s-sent { background: #F5C8D8; color: #8B2040; padding: 2px 8px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
+
+    .full-pad { padding: 12px; }
+  </style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">
+    <span class="titlebar-dot"></span>
+    thungkradas
+  </div>
+  <div class="toolbar">
+    disk (D): / thungkradas
+    <span style="margin-left:auto;">portfolio · comm · check Q</span>
+  </div>
+  <div class="path-bar">thungkradas.zip &nbsp;&#9656;&nbsp; home</div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('home',this)">home</button>
+    <button class="nav-tab" onclick="switchTab('gallery',this)">ตัวอย่างงาน</button>
+    <button class="nav-tab" onclick="switchTab('art',this)">art comm</button>
+    <button class="nav-tab" onclick="switchTab('sign',this)">งานป้าย</button>
+    <button class="nav-tab" onclick="switchTab('sheet',this)">sheet</button>
+    <button class="nav-tab" onclick="switchTab('carrd',this)">carrd</button>
+    <button class="nav-tab" onclick="switchTab('checkq',this)">check Q</button>
+  </div>
+
+  <!-- ====== HOME ====== -->
+  <div id="tab-home" class="page active">
+    <div class="main-layout">
+      <div>
+        <div class="col-box">
+          <div class="profile-art">&#127925;</div>
+          <div class="box-body">
+            <div class="about-sec">
+              <div class="sec-label">about me</div>
+              <div class="about-row"><b>THUNGKRADAS</b></div>
+              <div class="about-row">she / her</div>
+              <div class="about-row">รับงานคอมมิชชัน</div>
+              <div class="about-row">Thailand</div>
+              <div class="about-row" style="color:var(--text-mid);">ทำงานประจำอยู่ด้วย</div>
+            </div>
+            <div class="about-sec">
+              <div class="sec-label">services</div>
+              <div class="about-row">งานวาด (art comm)</div>
+              <div class="about-row">งานป้าย</div>
+              <div class="about-row">Google Sheet</div>
+              <div class="about-row">Carrd.co</div>
+            </div>
+            <div class="about-sec">
+              <div class="sec-label">links</div>
+              <a class="link-item" href="https://x.com/thungkradas" target="_blank">X / Twitter</a>
+              <a class="link-item" href="https://www.instagram.com/thungkradas/" target="_blank">Instagram</a>
+              <a class="link-item" href="https://www.facebook.com/kam.koko.355" target="_blank">Facebook</a>
+              <a class="link-item" href="https://lin.ee/qDySAu5" target="_blank">LINE</a>
+              <a class="link-item" href="https://www.notion.so/Portfolio-2fa84f93e27d8054a52ee041bcccc2c1" target="_blank">Portfolio (Notion)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="handle-box">
+          <div class="handle-name">THUNGKRADAS</div>
+          <div class="handle-sub">commission open &nbsp;&bull;&nbsp; อาจตอบช้าบ้าง รบกวนไม่รัวแชตนะคะ &#x2665;</div>
+        </div>
+        <div class="bio-card">
+          รับงานคอมมิชชันหลายประเภทนะคะ ทั้งงานวาด งานป้าย ชีต และเว็บ Carrd &#x2665;<br>
+          <span style="color:var(--text-mid);">ทำงานประจำอยู่ด้วย อาจมีตอบช้าบ้าง</span><br>
+          <span class="highlight">ติดต่อทาง DM หรือ LINE ได้เลยค่ะ</span>
+        </div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่างงาน &mdash; คลิกแท็บ "ตัวอย่างงาน" เพื่อดูทั้งหมด</div>
+          <div class="box-body">
+            <div class="img-grid">
+              <!-- [HOME] รูปตัวอย่างงานวาด — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art</span>
+              </div>
+              <!-- [HOME] รูปตัวอย่างงานป้าย -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย</span>
+              </div>
+              <!-- [HOME] รูปตัวอย่าง sheet -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="notice-card">
+          &#x2665; ทำงานประจำอยู่ด้วย<br>อาจมีตอบช้าบ้าง รบกวนไม่รัวแชตนะคะ
+        </div>
+        <div class="col-box">
+          <div class="box-title">ขั้นตอนสั่งงาน</div>
+          <div class="box-body">
+            <ul class="step-list">
+              <li><span class="step-num">1</span>ส่งบรีฟ</li>
+              <li><span class="step-num">2</span>แจ้งราคา</li>
+              <li><span class="step-num">3</span>ยืนยัน + โอนเงิน</li>
+              <li><span class="step-num">4</span>ทำงาน</li>
+              <li><span class="step-num">5</span>ส่งตรวจ / แก้ไข (ฟรี 2 ครั้ง)</li>
+              <li><span class="step-num">6</span>ส่งงานสมบูรณ์</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warn-card">
+          โอน = จองคิว &#x2665;<br>
+          แก้ไขฟรี 2 ครั้ง<br>
+          <span style="background:#F5C8D8;padding:1px 5px;border-radius:6px;">นอกบรีฟมีค่าใช้จ่ายเพิ่ม</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== GALLERY ====== -->
+  <div id="tab-gallery" class="page">
+    <div class="full-pad">
+      <div class="col-box">
+        <div class="box-title">ตัวอย่างงานทั้งหมด &#x2665;</div>
+        <div class="box-body">
+          <div class="gallery-tabs">
+            <button class="g-tab active" onclick="switchGallery('art',this)">งานวาด</button>
+            <button class="g-tab" onclick="switchGallery('sign',this)">งานป้าย</button>
+            <button class="g-tab" onclick="switchGallery('sheet',this)">Google Sheet</button>
+            <button class="g-tab" onclick="switchGallery('carrd',this)">Carrd.co</button>
+          </div>
+
+          <div id="g-art" class="sample-section active">
+            <div class="sample-card">
+              <div class="sample-card-head">งานวาด (Art Commission) <span class="sample-badge">Notion Portfolio</span></div>
+              <div class="sample-card-body">
+                <p>ดูตัวอย่างงานวาดทั้งหมดได้ที่ Notion Portfolio ค่ะ มีทั้ง head shot, half body, full body และงานเชิงพาณิชย์</p>
+                <a class="sample-link" href="https://www.notion.so/Portfolio-2fa84f93e27d8054a52ee041bcccc2c1" target="_blank">ดูใน Notion &rarr;</a>
+              </div>
+            </div>
+            <!-- วางรูปจริงได้ที่นี่ แก้ src="URL_รูปของคุณ" -->
+            <div class="img-grid-4">
+              <!-- [GALLERY งานวาด] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 1</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 2</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 3</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 4 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 4</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 5 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART5" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 5</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 6 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART6" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 6</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 7 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART7" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 7</span>
+              </div>
+              <!-- [GALLERY งานวาด] รูปที่ 8 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART8" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 8</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="g-sign" class="sample-section">
+            <div class="sample-card">
+              <div class="sample-card-head">งานป้าย <span class="sample-badge">Google Drive</span></div>
+              <div class="sample-card-body">
+                <p>ป้ายร้าน ป้ายเครดิต ป้ายบัญชี ทำตามโทนร้าน หรือให้ออกแบบให้ได้ค่ะ</p>
+                <a class="sample-link" href="https://drive.google.com/drive/u/2/folders/1ndjlbdOjSTuRU7bLjM9_37to9jhC5PGW" target="_blank">ดูตัวอย่างใน Drive &rarr;</a>
+                &nbsp;&nbsp;
+                <a class="sample-link" href="https://linkbio.co/7020516TFocI9" target="_blank">ป้ายปล่อย F &rarr;</a>
+              </div>
+            </div>
+            <div class="img-grid-4">
+              <!-- [GALLERY งานป้าย] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 1</span>
+              </div>
+              <!-- [GALLERY งานป้าย] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 2</span>
+              </div>
+              <!-- [GALLERY งานป้าย] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 3</span>
+              </div>
+              <!-- [GALLERY งานป้าย] รูปที่ 4 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 4</span>
+              </div>
+              <!-- [GALLERY งานป้าย] รูปที่ 5 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN5" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 5</span>
+              </div>
+              <!-- [GALLERY งานป้าย] รูปที่ 6 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN6" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 6</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="g-sheet" class="sample-section">
+            <div class="sample-card">
+              <div class="sample-card-head">Google Sheet <span class="sample-badge">Google Drive</span></div>
+              <div class="sample-card-body">
+                <p>ชีตสวย ใช้งานง่าย มีทั้งแบบเช็คคิว รายรับรายจ่าย และแบบ custom ตามลูกค้าค่ะ</p>
+                <a class="sample-link" href="https://drive.google.com/drive/u/2/folders/14MjcUWcDKpwrQ-S5QPoDZZyZsn_U2EB-" target="_blank">ดูตัวอย่างใน Drive &rarr;</a>
+              </div>
+            </div>
+            <div class="img-grid-4">
+              <!-- [GALLERY Sheet] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 1</span>
+              </div>
+              <!-- [GALLERY Sheet] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 2</span>
+              </div>
+              <!-- [GALLERY Sheet] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 3</span>
+              </div>
+              <!-- [GALLERY Sheet] รูปที่ 4 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 4</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="g-carrd" class="sample-section">
+            <div class="sample-card">
+              <div class="sample-card-head">Carrd.co <span class="sample-badge">เว็บไซต์</span></div>
+              <div class="sample-card-body">
+                <p>เว็บรวมลิงก์หรือรายละเอียดร้านค้า ดูตัวอย่างจากลิงก์ด้านล่างค่ะ</p>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="sample-card">
+                <div class="sample-card-head" style="font-size:10px;">รวมลิงก์อย่างเดียว</div>
+                <div class="sample-card-body">
+                  <a class="sample-link" href="https://pippipope.carrd.co" target="_blank">pippipope.carrd.co</a><br>
+                  <a class="sample-link" href="https://punquix.carrd.co" target="_blank">punquix.carrd.co</a><br>
+                  <a class="sample-link" href="https://namisang.carrd.co" target="_blank">namisang.carrd.co</a><br>
+                  <a class="sample-link" href="https://jaoperth.carrd.co" target="_blank">jaoperth.carrd.co</a>
+                </div>
+              </div>
+              <div class="sample-card">
+                <div class="sample-card-head" style="font-size:10px;">รายละเอียด + ลิงก์</div>
+                <div class="sample-card-body">
+                  <a class="sample-link" href="https://mamuangart.carrd.co" target="_blank">mamuangart.carrd.co</a><br>
+                  <a class="sample-link" href="https://thungkradas.carrd.co" target="_blank">thungkradas.carrd.co</a><br>
+                  <a class="sample-link" href="https://rinniestudio.carrd.co" target="_blank">rinniestudio.carrd.co</a><br>
+                  <a class="sample-link" href="https://gelithia.carrd.co" target="_blank">gelithia.carrd.co</a><br>
+                  <a class="sample-link" href="https://khkamorin.carrd.co" target="_blank">khkamorin.carrd.co</a><br>
+                  <a class="sample-link" href="https://spary.carrd.co" target="_blank">spary.carrd.co</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== ART COMM ====== -->
+  <div id="tab-art" class="page">
+    <div class="main-layout">
+      <div>
+        <div class="col-box">
+          <div class="box-title">art commission</div>
+          <div class="box-body">
+            <div class="info-card">ติดต่อสั่งงานวาดทาง DM หรือ LINE ได้เลยค่ะ &#x2665;</div>
+            <a class="link-item" href="https://www.notion.so/Portfolio-2fa84f93e27d8054a52ee041bcccc2c1" target="_blank">ดูตัวอย่างงาน (Notion)</a>
+            <a class="link-item" href="https://grave-hub-b40.notion.site/thungkradas-28d84f93e27d820d8d1a0154f21d2d60" target="_blank">ดูคิวงาน</a>
+          </div>
+        </div>
+        <div class="notice-card">ราคาขึ้นกับรายละเอียดงาน<br>ติดต่อสอบถามก่อนสั่งนะคะ &#x2665;</div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่างงานวาด</div>
+          <div class="box-body">
+            <div class="img-grid-4">
+              <!-- [TAB art comm] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 1</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 2</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 3</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 4 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 4</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 5 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART5" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 5</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 6 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART6" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 6</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 7 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART7" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 7</span>
+              </div>
+              <!-- [TAB art comm] รูปที่ 8 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_ART8" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>art 8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ประเภทงาน</div>
+          <div class="box-body" style="font-size:11px;line-height:1.9;color:var(--text-dark);">
+            head shot<br>half body<br>full body<br>commercial<br><br>
+            <span style="color:var(--text-mid);">ราคาแจ้งหลังรับบรีฟค่ะ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SIGN ====== -->
+  <div id="tab-sign" class="page">
+    <div class="main-layout">
+      <div>
+        <div class="col-box">
+          <div class="box-title">ราคางานป้าย</div>
+          <div class="price-card">
+            <div class="price-row"><span>ไม่ใส่ตูนคน</span><span class="price-val">40+ ฿</span></div>
+            <div class="price-row"><span>ปกเครดิต / บัญชี</span><span class="price-val">60+ ฿</span></div>
+            <div class="price-row"><span>รายละเอียดเยอะ</span><span class="price-val">65 – 75+ ฿</span></div>
+          </div>
+          <div style="padding:0 12px 10px;font-size:10px;color:var(--text-mid);">สั่ง 3+ ป้าย มีราคาเหมา</div>
+        </div>
+        <div class="col-box">
+          <div class="box-title">รายละเอียด</div>
+          <div class="box-body">
+            <ul class="step-list">
+              <li><span class="step-num">-</span>รอคิว 2 – 5 ชม. / ป้าย</li>
+              <li><span class="step-num">-</span>แก้ฟรี 2 ครั้ง</li>
+              <li><span class="step-num">-</span>ไม่รับแก้นอกบรีฟ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่างงานป้าย</div>
+          <div class="box-body">
+            <div class="img-grid-4">
+              <!-- [TAB งานป้าย] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 1</span>
+              </div>
+              <!-- [TAB งานป้าย] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 2</span>
+              </div>
+              <!-- [TAB งานป้าย] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 3</span>
+              </div>
+              <!-- [TAB งานป้าย] รูปที่ 4 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 4</span>
+              </div>
+              <!-- [TAB งานป้าย] รูปที่ 5 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SIGN5" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>ป้าย 5</span>
+              </div>
+            </div>
+            <div style="margin-top:8px;">
+              <a class="link-item" href="https://drive.google.com/drive/folders/1zXZXqPuSr_4_HOdCgxIekzboU0cXpgyf" target="_blank">เลือกการ์ตูน / บล็อก / ของตกแต่ง</a>
+              <a class="link-item" href="https://linkbio.co/7020516TFocI9" target="_blank">ป้ายปล่อย F</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="info-card" style="font-size:11px;line-height:1.9;">
+          <b>วิธีบรีฟ:</b><br>
+          - ประเภทป้าย<br>
+          - ตูน / บล็อก / ของตกแต่ง<br>
+          - โทนสี (โค้ดสี / แนบรูป)<br>
+          - ข้อความในป้าย
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SHEET ====== -->
+  <div id="tab-sheet" class="page">
+    <div class="main-layout">
+      <div>
+        <div class="col-box">
+          <div class="box-title">ราคา Google Sheet</div>
+          <div class="price-card">
+            <div class="price-row"><span>ชีตเปล่า</span><span class="price-val">49+ ฿</span></div>
+            <div class="price-row"><span>พร้อมปกป้าย</span><span class="price-val">99+ ฿</span></div>
+            <div class="price-row"><span>รายรับ / รายจ่าย</span><span class="price-val">69+ ฿</span></div>
+          </div>
+          <div style="padding:0 12px 10px;">
+            <a class="link-item" href="https://drive.google.com/drive/u/2/folders/14MjcUWcDKpwrQ-S5QPoDZZyZsn_U2EB-" target="_blank">ตัวอย่างงานชีต</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่างงาน Sheet</div>
+          <div class="box-body">
+            <div class="img-grid-4">
+              <!-- [TAB Sheet] รูปที่ 1 — แทน YOUR_DRIVE_ID ด้วย ID จาก Google Drive -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET1" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 1</span>
+              </div>
+              <!-- [TAB Sheet] รูปที่ 2 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET2" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 2</span>
+              </div>
+              <!-- [TAB Sheet] รูปที่ 3 -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET3" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 3</span>
+              </div>
+              <!-- [TAB Sheet] รูปที่ 4 — เพิ่ม/ลดได้ตามต้องการ -->
+              <div class="img-slot">
+                <img src="https://drive.google.com/uc?export=view&id=YOUR_DRIVE_ID_SHEET4" onerror="this.style.display='none'">
+                <span class="img-slot-ico">+</span><span>sheet 4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-box">
+          <div class="box-title">วิธีบรีฟ</div>
+          <div class="box-body" style="font-size:11px;line-height:1.9;color:var(--text-dark);">
+            Gmail (สำหรับส่งงาน)<br>
+            ชื่อ / นามปากกา<br>
+            โทนสี (โค้ดสี / แนบรูป)<br>
+            Font ที่ต้องการ<br>
+            หัวข้อ column ในชีต<br><br>
+            <span style="color:var(--text-mid);">แก้ไขหลังส่ง ครั้งแรกฟรี<br>ต่อไป +5 – 20 ฿</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่าง column</div>
+          <div class="box-body" style="font-size:11px;line-height:1.9;color:var(--text-mid);">
+            Q · Account · Scale<br>
+            Commercial · Payment<br>
+            Status · Deadline · Note<br><br>
+            หรือ:<br>
+            ลำดับ · รายการ · ประเภท<br>
+            ราคา · รายรับ / รายจ่าย<br>
+            Note
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CARRD ====== -->
+  <div id="tab-carrd" class="page">
+    <div class="main-layout">
+      <div>
+        <div class="col-box">
+          <div class="box-title">ราคา Carrd.co</div>
+          <div class="price-card">
+            <div class="price-row"><span>ลิงก์อย่างเดียว</span><span class="price-val">79+ ฿</span></div>
+            <div class="price-row"><span>รายละเอียด + ลิงก์</span><span class="price-val">179+ ฿</span></div>
+            <div class="price-row"><span>ใช้อีเมลร้าน</span><span class="price-val">+20 ฿</span></div>
+          </div>
+          <div style="padding:0 12px 10px;font-size:10px;color:var(--text-mid);">รอคิว 1 – 3 วัน · แก้ฟรี 2 ครั้ง</div>
+        </div>
+        <div class="notice-card">account ฟรีมีข้อจำกัด:<br>สร้างได้ไม่เกิน 3 เว็บ<br>1 เว็บ ไม่เกิน 50 element</div>
+      </div>
+      <div>
+        <div class="col-box">
+          <div class="box-title">ตัวอย่างงาน Carrd</div>
+          <div class="box-body">
+            <p style="font-size:10px;color:var(--text-light);margin-bottom:6px;">รวมลิงก์อย่างเดียว</p>
+            <a class="link-item" href="https://pippipope.carrd.co" target="_blank">pippipope.carrd.co</a>
+            <a class="link-item" href="https://punquix.carrd.co" target="_blank">punquix.carrd.co</a>
+            <a class="link-item" href="https://namisang.carrd.co" target="_blank">namisang.carrd.co</a>
+            <a class="link-item" href="https://jaoperth.carrd.co" target="_blank">jaoperth.carrd.co</a>
+            <p style="font-size:10px;color:var(--text-light);margin:8px 0 6px;">รายละเอียด + ลิงก์</p>
+            <a class="link-item" href="https://mamuangart.carrd.co" target="_blank">mamuangart.carrd.co</a>
+            <a class="link-item" href="https://thungkradas.carrd.co" target="_blank">thungkradas.carrd.co</a>
+            <a class="link-item" href="https://rinniestudio.carrd.co" target="_blank">rinniestudio.carrd.co</a>
+            <a class="link-item" href="https://gelithia.carrd.co" target="_blank">gelithia.carrd.co</a>
+            <a class="link-item" href="https://khkamorin.carrd.co" target="_blank">khkamorin.carrd.co</a>
+            <a class="link-item" href="https://spary.carrd.co" target="_blank">spary.carrd.co</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="info-card" style="font-size:11px;line-height:1.9;">
+          <b>หมายเหตุ:</b><br>
+          โอน = จองคิว / เริ่มงาน<br><br>
+          แก้ไขหลังส่งงาน:<br>
+          ครั้งแรกฟรี<br>
+          ต่อไปบวกตามรายละเอียด
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CHECK Q ====== -->
+  <div id="tab-checkq" class="page">
+    <div class="full-pad">
+      <div class="col-box">
+        <div class="box-title">check Q &mdash; ตรวจคิวงาน &#x2665;</div>
+        <div class="box-body">
+          <div style="font-size:10px;color:var(--text-light);margin-bottom:8px;">
+            ข้อมูล demo &nbsp;&bull;&nbsp;
+            <a class="link-item" style="display:inline;" href="https://grave-hub-b40.notion.site/thungkradas-28d84f93e27d820d8d1a0154f21d2d60" target="_blank">ดูใน Notion โดยตรง</a>
+          </div>
+          <div class="filter-row">
+            <button class="f-btn active" onclick="filterQ('all',this)">ทั้งหมด</button>
+            <button class="f-btn" onclick="filterQ('wait',this)">รอคิว</button>
+            <button class="f-btn" onclick="filterQ('wip',this)">กำลังทำ</button>
+            <button class="f-btn" onclick="filterQ('done',this)">เสร็จแล้ว</button>
+            <button class="f-btn" onclick="filterQ('sent',this)">ส่งงานแล้ว</button>
+          </div>
+          <div class="q-table-wrap">
+            <table class="q-table">
+              <thead>
+                <tr>
+                  <th>Q</th>
+                  <th>Account</th>
+                  <th>ประเภท</th>
+                  <th>Payment</th>
+                  <th>สถานะ</th>
+                  <th>Deadline</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="q-body"></tbody>
+            </table>
+          </div>
+          <div class="info-card" style="margin-top:12px;font-size:11px;line-height:1.9;">
+            <b>วิธีเชื่อม Google Sheet จริง (แทนข้อมูล demo):</b><br>
+            1. เปิด Google Sheet ของคุณ &rarr; Extensions &rarr; Apps Script<br>
+            2. วางโค้ด doGet() แล้ว Deploy as Web App &rarr; copy URL<br>
+            3. แทนที่ qData ด้านล่างด้วย fetch(URL) แล้วแสดงผลเลยค่ะ
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  /* ===== ข้อมูล demo Check Q ===== */
+  /* อยากใช้ข้อมูลจริง: แทน qData ด้วย fetch จาก Google Sheet Apps Script URL */
+  const qData = [
+    { q:1, acc:"@user_aaa",   type:"งานวาด", pay:"จ่ายเต็ม", status:"sent", dl:"30 เม.ย.", note:"" },
+    { q:2, acc:"@mooncat",    type:"ป้าย",   pay:"จ่ายเต็ม", status:"done", dl:"1 พ.ค.",  note:"" },
+    { q:3, acc:"@pinkrose99", type:"ชีต",    pay:"มัดจำ",    status:"wip",  dl:"3 พ.ค.",  note:"รอส่ง font" },
+    { q:4, acc:"@starfish",   type:"งานวาด", pay:"มัดจำ",    status:"wait", dl:"5 พ.ค.",  note:"" },
+    { q:5, acc:"@jellybun",   type:"Carrd",  pay:"จ่ายเต็ม", status:"wait", dl:"6 พ.ค.",  note:"" },
+    { q:6, acc:"@mochi.art",  type:"ป้าย",   pay:"มัดจำ",    status:"wip",  dl:"2 พ.ค.",  note:"แก้ไขครั้งที่ 1" },
+  ];
+
+  const sm = { wait:"s-wait", wip:"s-wip", done:"s-done", sent:"s-sent" };
+  const sl = { wait:"รอคิว", wip:"กำลังทำ", done:"เสร็จแล้ว", sent:"ส่งงานแล้ว" };
+
+  function renderQ(f) {
+    const rows = f === 'all' ? qData : qData.filter(r => r.status === f);
+    document.getElementById('q-body').innerHTML = rows.map(r =>
+      `<tr>
+        <td style="font-weight:600;color:var(--blue-dark);">#${r.q}</td>
+        <td>${r.acc}</td>
+        <td>${r.type}</td>
+        <td>${r.pay}</td>
+        <td><span class="${sm[r.status]}">${sl[r.status]}</span></td>
+        <td style="color:var(--text-mid);">${r.dl}</td>
+        <td style="color:var(--text-light);">${r.note}</td>
+      </tr>`
+    ).join('');
+  }
+  renderQ('all');
+
+  function filterQ(f, btn) {
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderQ(f);
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function switchGallery(name, btn) {
+    document.querySelectorAll('.sample-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.g-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('g-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
